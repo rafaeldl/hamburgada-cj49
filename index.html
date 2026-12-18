@@ -88,7 +88,10 @@ main{padding-block:22px 90px}
 #extra{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);display:grid;gap:12px}
 #extra p{color:var(--soft);max-width:62ch}#extra div{display:flex;flex-wrap:wrap;gap:8px}
 </style>
-<footer id="extra"><p>Tudo fica salvo só neste aparelho. Guarde uma cópia de vez em quando: se você limpar os dados do navegador ou trocar de celular, é ela que traz tudo de volta.</p>
+<footer id="extra"><p id="sync" role="status"></p>
+<form id="link"><label for="cod">Código do evento, para ver os mesmos dados em qualquer aparelho<input id="cod" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cole aqui o código ou o link"></label><div><button class="main">Conectar</button></div></form>
+<div id="on" hidden><button id="share">Copiar link do evento</button><button id="off">Desconectar este aparelho</button></div>
+<p id="loc">Tudo fica salvo só neste aparelho. Guarde uma cópia de vez em quando: se você limpar os dados do navegador ou trocar de celular, é ela que traz tudo de volta.</p>
 <div><button class="main" id="inst">Instalar aplicativo</button><button id="bkp">Guardar cópia</button><button id="rest">Restaurar cópia</button></div>
 <p id="how" role="status" hidden></p>
 <input type="file" id="file" accept=".json,application/json" aria-label="Arquivo da cópia" hidden></footer>
@@ -146,7 +149,7 @@ function toast(m,fn){clearTimeout(timer);undo=fn||null;$('toast').firstElementCh
 function status(m){$('status').textContent=m;$('status').hidden=!m}
 // uma gravação por vez em cada item, sempre com o valor mais novo
 async function push(k,id){const key=k+'/'+id;
-  if(local){try{localStorage.setItem('evento-dados',JSON.stringify(data))}catch{toast('Este navegador não deixou salvar os dados.')}return}
+  if(local){try{localStorage.setItem('evento-dados',JSON.stringify(data))}catch{toast('Este navegador não deixou salvar os dados.')}note(k,id);return}
   dirty[key]=true;if(busy[key])return;busy[key]=true;
   try{while(dirty[key]){dirty[key]=false;const v=data[k][id];if(v)await db.doc(key).set({...v});else await db.doc(key).delete();if(v)server[k][id]=v;else delete server[k][id]}}
   catch(e){dirty[key]=false;if(server[k][id])data[k][id]=server[k][id];else delete data[k][id];toast('Não foi salvo. Confira a internet e se você tem permissão para editar.')}
@@ -185,12 +188,45 @@ $('copy').onclick=async()=>{const P=list('patrocinios'),R=ranking(),pos=places(R
   const txt=['*Patrocínios*',...Object.entries(COTAS).flatMap(([c,n])=>{const x=P.filter(p=>p.cota===c);return[`${n}: ${x.length}`,...x.map(p=>`- ${p.empresa} (${p.patrocinador})${num(p.valor)?', '+brl(p.valor):''}${duo(p.dupla)?', por '+duo(p.dupla):''}`)]}),`Total pago: ${brl(P.reduce((a,p)=>a+num(p.valor),0))}`,'','*Corrida*',...R.map((d,i)=>`${pos[i]}º ${d.nome}: ${plural(num(d.pontos),'ponto','pontos')}`),'','*Ingressos*',...T.map(t=>`- ${t.nome}: recebeu ${num(t.recebidos)}, vendeu ${num(t.vendidos)}, faltam ${num(t.recebidos)-num(t.vendidos)}`)].join('\n');
   try{await navigator.clipboard.writeText(txt);toast('Resumo copiado. É só colar no WhatsApp.')}catch{toast('Não deu para copiar neste navegador.')}};
 
+// planilha: cada mudança entra numa fila e só sai dela depois de salva
+const API='https://script.google.com/macros/s/AKfycbxsBWygIlV0sPLQeXQG8mj36FhGfhfnT7h4oi_E29115aq-zN-e6bxaK5JyP3eUgG_i/exec',keep=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}},got1=k=>{try{return localStorage.getItem(k)}catch{return null}};
+let key=got1('evento-chave')||'',queue={},ver=0,busyNet=false,again=false;
+try{queue=JSON.parse(got1('evento-fila')||'{}')}catch{}
+const says=m=>$('sync').textContent=m;
+const ui=()=>{$('link').hidden=!API.startsWith('http')||!!key;$('on').hidden=!key;$('loc').hidden=!!key;if(!key)says('')};
+function note(k,id){if(!key)return;ver++;queue[k+'/'+id]=ver;keep('evento-fila',JSON.stringify(queue));sync()}
+async function sync(){
+  if(!key)return;if(busyNet){again=true;return}busyNet=true;again=false;
+  const sent={...queue},v0=ver,k0=key,names=Object.keys(sent);if(names.length)says('Salvando…');
+  try{
+    const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),30000);
+    const res=await fetch(API,{method:'POST',body:JSON.stringify({chave:key,mudancas:names.map(n=>{const[tipo,id]=n.split('/');return{tipo,id,dados:data[tipo][id]||null}})}),signal:ctl.signal}).finally(()=>clearTimeout(t));
+    const j=await res.json();if(key!==k0)throw 0;
+    if(j.erro==='chave'){key='';keep('evento-chave',null);ui();status('Código do evento errado. Confira e conecte de novo.');return}
+    if(!j.dados)throw 0;
+    for(const n of names)if(queue[n]===sent[n])delete queue[n];keep('evento-fila',JSON.stringify(queue));
+    if(ver===v0){const before=JSON.stringify(data);for(const k of KINDS)data[k]=j.dados[k]||{};
+      if(JSON.stringify(data)!==before){keep('evento-dados',JSON.stringify(data));render()}}
+    status('');says('Salvo na planilha às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.');
+  }catch{says(Object.keys(queue).length?'Sem conexão. Suas mudanças estão guardadas aqui e serão enviadas depois.':'Sem conexão. Mostrando os últimos dados.')}
+  finally{busyNet=false;if(again)sync()}
+}
+function connect(x){const m=x.trim().match(/(?:chave=)?([a-z0-9-]{12,60})$/i);if(!m){status('Esse código não parece certo. Cole o código ou o link inteiro.');return}
+  if(key===m[1])return;key=m[1];keep('evento-chave',key);queue={};
+  for(const k of KINDS)for(const id in data[k])queue[k+'/'+id]=++ver;keep('evento-fila',JSON.stringify(queue));ui();says('Conectando…');sync()}
+$('link').addEventListener('submit',e=>{e.preventDefault();connect($('cod').value);$('cod').value=''});
+$('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname+'#chave='+key);toast('Link copiado. Mande só para quem vai usar.')}catch{toast('Não deu para copiar neste navegador.')}};
+$('off').onclick=()=>{if(Object.keys(queue).length){toast('Espere as mudanças serem salvas antes de desconectar.');return}key='';keep('evento-chave',null);keep('evento-fila',null);for(const k of KINDS)data[k]={};keep('evento-dados',null);ui();render()};
+const late=()=>{if(!document.hidden)sync()};setInterval(late,15000);addEventListener('online',late);document.addEventListener('visibilitychange',late);
+const fromLink=()=>{if(!location.hash.startsWith('#chave='))return;const h=location.hash.slice(1);history.replaceState(null,'',location.pathname);if(API.startsWith('http'))connect(h)};
+addEventListener('hashchange',fromLink);
+
 async function start(saved){
   if(saved?.tab)tab=saved.tab;route();render();
   const slow=setTimeout(()=>{if(!ready)status('Está demorando para carregar. Confira a internet e abra de novo se continuar assim.')},10000);
   try{db=await window.claude?.use?.('db')||null}catch{db=null}
   const go=()=>{clearTimeout(slow);ready=true;status('');render();if(saved?.form){const f=saved.form;saved=null;open(f.k,f.id,f.vals)}};
-  if(!db){local=true;try{const s=JSON.parse(localStorage.getItem('evento-dados')||'{}');for(const k of KINDS)Object.assign(data[k],s[k])}catch{}go();return}
+  if(!db){local=true;try{const s=JSON.parse(localStorage.getItem('evento-dados')||'{}');for(const k of KINDS)Object.assign(data[k],s[k])}catch{}go();ui();fromLink();sync();return}
   const got=new Set();
   for(const k of KINDS)db.collection(k).onSnapshot(s=>{
     const next={};s.docs.forEach(d=>next[d.id]=d.data());server[k]={...next};
@@ -213,7 +249,7 @@ $('inst').onclick=async()=>{if(ask){const a=ask;ask=null;a.prompt();await a.user
 // cópia de segurança
 $('bkp').onclick=()=>{const d=new Date(),day=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'hamburgada-cj49',data},null,1)],{type:'application/json'}));a.download='hamburgada-cj49-'+day+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Cópia guardada nos seus downloads.')};
-const put=d=>{for(const k of KINDS)data[k]={...d[k]};render();push('patrocinios','')};
+const put=d=>{for(const k of KINDS){const ids=new Set([...Object.keys(data[k]),...Object.keys(d[k]||{})]);for(const id of ids){const v=d[k]?.[id];if(JSON.stringify(v)===JSON.stringify(data[k][id]))continue;if(v)data[k][id]=v;else delete data[k][id];push(k,id)}}render()};
 $('rest').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const j=JSON.parse(await f.text()),ok=v=>v&&typeof v==='object'&&!Array.isArray(v);
@@ -221,7 +257,7 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
     const old=JSON.parse(JSON.stringify(data));put(j.data);toast('Cópia restaurada.',()=>put(old))}
   catch{toast('Esse arquivo não é uma cópia do Hamburgada CJ49.')}};
 // duas janelas abertas no mesmo aparelho ficam iguais
-addEventListener('storage',e=>{if(e.key==='evento-dados'&&e.newValue)try{const d=JSON.parse(e.newValue);for(const k of KINDS)data[k]=d[k]||{};render()}catch{}});
+addEventListener('storage',e=>{if(e.key==='evento-dados'&&e.newValue)try{const d=JSON.parse(e.newValue);for(const k of KINDS)data[k]=d[k]||{};render()}catch{}if(e.key==='evento-fila'&&!busyNet)try{queue=JSON.parse(e.newValue||'{}')}catch{}if(e.key==='evento-chave'){key=e.newValue||'';ui()}});
 navigator.storage?.persist?.().catch(()=>{});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
