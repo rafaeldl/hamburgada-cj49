@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Hamburgada CJ49</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Patrocínios, corrida das duplas e ingressos da Hamburgada CJ49.">
+<meta name="theme-color" content="#7a1037">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CJ49">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0a12);--ink:light-dark(#2a0b17,#fbeef2);--soft:light-dark(#6d4a57,#d3b0bc);--line:light-dark(#e6d5db,#4d2837);--card:light-dark(#fff,#2a111c);--wine:#7a1037;--btn:light-dark(#7a1037,#f3bd3c);--onbtn:light-dark(#fff,#2a0b17);--track:light-dark(#b8452f,#8c3322)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:26px;line-height:1.1;font-weight:800}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:600;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+.main{background:var(--btn);color:var(--onbtn);border-color:transparent}
+:focus-visible{outline:3px solid #f3bd3c;outline-offset:2px}
+input,select{width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--soft);border-radius:10px;background:var(--card);font-size:16px}
+.in{max-width:1120px;margin:auto;padding-inline:16px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--wine);color:#fff;padding-top:22px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.05;font-weight:800}
+.top button{background:transparent;color:#fff;border-color:#ffffff80;flex:none}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:18px;max-width:560px}
+nav button{border:0;border-radius:10px 10px 0 0;background:transparent;color:#fff;padding:8px 4px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+#status{margin-top:16px;padding:10px 14px;border-radius:10px;background:#f3bd3c;color:#2a0b17}
+main{padding-block:22px 90px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+</style>
+<header><div class="in"><div class="top"><h1>Hamburgada CJ49</h1><button id="copy">Copiar resumo</button></div>
+<nav role="tablist" aria-label="Abas">
+<button role="tab" id="t-patrocinios" data-tab="patrocinios">Patrocínios</button>
+<button role="tab" id="t-corrida" data-tab="corrida">Corrida</button>
+<button role="tab" id="t-ingressos" data-tab="ingressos">Ingressos</button></nav></div></header>
+<div class="in"><p id="status" role="status">Carregando os dados…</p></div>
+<main class="in">
+<style>
+.cotas,.tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.cotas button{padding:14px;text-align:left;color:#2a0b17;border:3px solid transparent;font-weight:600}
+.cotas b,.tot b{display:block;font-size:clamp(30px,7vw,48px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.ouro{background:#f3bd3c!important}.prata{background:#c9ced6!important}.bronze{background:#d98f56!important}
+.cotas button[aria-pressed=true]{border-color:var(--ink)}
+.find{margin-bottom:8px}.sum{font-size:18px;margin-bottom:14px}.sum b{font-size:24px;font-weight:800}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .who{flex:1 1 190px;overflow-wrap:anywhere}.who strong{display:block;font-size:18px;line-height:1.25}.who span{color:var(--soft);display:block}
+.tag{padding:4px 12px;border-radius:99px;color:#2a0b17;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:6px}.acts button{padding-inline:12px}
+.empty{padding:34px 18px;text-align:center;border:2px dashed var(--line);border-radius:14px;color:var(--soft)}
+</style>
+<section id="patrocinios" role="tabpanel" aria-labelledby="t-patrocinios">
+<div class="head"><h2>Patrocínios</h2><button class="main add" data-add="patrocinios">Adicionar patrocínio</button></div>
+<div class="cotas" id="cotas"></div>
+<p class="sum" id="soma"></p>
+<input class="find" id="busca" type="search" placeholder="Buscar empresa, patrocinador ou dupla" aria-label="Buscar patrocínio">
+<div id="l-patrocinios"></div></section>
+<style>
+.track{background:var(--track);border-radius:14px;padding:12px 0 8px;color:#fff;margin-bottom:14px;position:relative}
+.lane{position:relative;padding:4px 14px 8px;border-bottom:2px dashed #ffffff70}
+.lane p{font-weight:600;overflow-wrap:anywhere;padding-right:26px}
+.run{position:relative;height:38px;margin-right:78px}
+.bib{position:absolute;top:0;min-width:58px;height:36px;padding:0 6px;display:grid;place-items:center;background:#fff;color:#2a0b17;border-radius:6px;font-weight:800;transition:left .5s;font-variant-numeric:tabular-nums}
+.first .bib{background:#f3bd3c}
+.flag{position:absolute;right:12px;top:0;bottom:30px;width:16px;background:repeating-conic-gradient(#fff 0 25%,#2a0b17 0 50%) 0 0/16px 16px}
+.goal{text-align:right;padding:6px 12px 0}
+</style>
+<section id="corrida" role="tabpanel" aria-labelledby="t-corrida" hidden>
+<div class="head"><h2>Corrida de patrocínios</h2><button class="main add" data-add="duplas">Adicionar dupla</button></div>
+<div id="track"></div><div id="l-duplas"></div></section>
+<style>
+.tot div{padding:14px;border-radius:10px;background:var(--wine);color:#fff}.tot .left{background:#f3bd3c;color:#2a0b17}
+.bar{flex:1 1 100%;height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:#f3bd3c}
+.miss{font-weight:800;font-size:18px}
+</style>
+<section id="ingressos" role="tabpanel" aria-labelledby="t-ingressos" hidden>
+<div class="head"><h2>Ingressos</h2><button class="main add" data-add="ingressos">Adicionar vendedor</button></div>
+<div class="tot" id="tot"></div><div id="l-ingressos"></div></section>
+<style>
+#extra{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);display:grid;gap:12px}
+#extra p{color:var(--soft);max-width:62ch}#extra div{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<footer id="extra"><p>Tudo fica salvo só neste aparelho. Guarde uma cópia de vez em quando: se você limpar os dados do navegador ou trocar de celular, é ela que traz tudo de volta.</p>
+<div><button class="main" id="inst">Instalar aplicativo</button><button id="bkp">Guardar cópia</button><button id="rest">Restaurar cópia</button></div>
+<p id="how" role="status" hidden></p>
+<input type="file" id="file" accept=".json,application/json" aria-label="Arquivo da cópia" hidden></footer>
+</main>
+<style>
+dialog{width:min(460px,calc(100vw - 24px));border:0;border-radius:16px;padding:22px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#1c0a12b0}
+form{display:grid;gap:14px}form label{display:grid;gap:4px;font-weight:600}
+form .btns{display:flex;justify-content:flex-end;gap:8px}#err{color:light-dark(#b00020,#ffb3bd);font-weight:600}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:12px;padding:8px 16px;min-height:52px;border-radius:12px;background:#2a0b17;color:#fff;border:1px solid #ffffff50}
+#toast button{background:#f3bd3c;color:#2a0b17;border:0}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><form id="form" novalidate><h2 id="dt"></h2><div id="fields" style="display:grid;gap:14px"></div><p id="err" role="alert"></p><div class="btns"><button type="button" id="cancel">Cancelar</button><button class="main">Salvar</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button>Desfazer</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=v=>Number.isFinite(+v)?Math.trunc(+v):0;
+const KINDS=['patrocinios','duplas','ingressos'],COTAS={ouro:'Ouro',prata:'Prata',bronze:'Bronze'};
+const data={patrocinios:{},duplas:{},ingressos:{}},server={patrocinios:{},duplas:{},ingressos:{}};
+const busy={},dirty={};
+let db=null,local=false,ready=false,filter='',tab='patrocinios',edit=null,undo=null,timer;
+const list=k=>Object.entries(data[k]).map(([id,d])=>({...d,id})).sort((a,b)=>num(a.criado)-num(b.criado));
+const ranking=()=>list('duplas').sort((a,b)=>num(b.pontos)-num(a.pontos)||num(a.criado)-num(b.criado));
+const places=r=>r.map(d=>1+r.filter(x=>num(x.pontos)>num(d.pontos)).length);
+const brl=c=>(num(c)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+// "1.500,50" vira 150050 centavos; null quando não dá para entender
+const cents=x=>{let t=x.replace(/R\$|\s/g,'');if(!t)return 0;if(/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(t))t=t.replace(/\./g,'');t=t.replace(',','.');return/^\d{1,8}(\.\d{1,2})?$/.test(t)?Math.round(+t*100):null};
+const duo=id=>data.duplas[id]?.nome||'';
+const plural=(n,a,b)=>n+' '+(n===1?a:b);
+
+function draw(){
+  document.querySelectorAll('.add').forEach(b=>b.disabled=!ready);$('copy').disabled=!ready;
+  const P=list('patrocinios');
+  $('cotas').innerHTML=Object.entries(COTAS).map(([c,n])=>`<button class="${c}" data-cota="${c}" aria-pressed="${filter===c}"><b>${P.filter(p=>p.cota===c).length}</b>${n}</button>`).join('');
+  if(!ready)return;
+  $('soma').innerHTML=`Total pago: <b>${brl(P.reduce((a,p)=>a+num(p.valor),0))}</b>`;
+  const q=$('busca').value.trim().toLowerCase();
+  const shown=P.filter(p=>(!filter||p.cota===filter)&&[p.empresa,p.patrocinador,duo(p.dupla)].join(' ').toLowerCase().includes(q));
+  const acts=(k,id,n)=>`<button data-edit="${k}" data-id="${esc(id)}" aria-label="Editar ${esc(n)}">Editar</button><button data-del="${k}" data-id="${esc(id)}" aria-label="Excluir ${esc(n)}">Excluir</button>`;
+  $('l-patrocinios').innerHTML=shown.map(p=>`<div class="row"><div class="who"><strong>${esc(p.empresa)}</strong><span>Patrocinador: ${esc(p.patrocinador)}</span><span>${num(p.valor)?'Valor pago: '+brl(p.valor):'Valor não informado'}</span><span>${duo(p.dupla)?'Quem conseguiu: '+esc(duo(p.dupla)):'Sem dupla marcada'}</span></div>${COTAS[p.cota]?`<span class="tag ${p.cota}">${COTAS[p.cota]}</span>`:''}<div class="acts">${acts('patrocinios',p.id,p.empresa)}</div></div>`).join('')||`<p class="empty">${P.length?'Nenhum patrocínio encontrado com essa busca.':'Nenhum patrocínio ainda. Adicione o primeiro!'}</p>`;
+  const R=ranking(),pos=places(R),top=num(R[0]?.pontos);
+  const goal=[10,25,50,100,250,500,1000,2500,5000,10000].find(g=>g>=top)||top;
+  $('track').innerHTML=R.length?`<div class="track">${R.map((d,i)=>`<div class="lane ${pos[i]===1&&top>0?'first':''}"><p>${esc(d.nome)}</p><div class="run"><span class="bib" style="left:${Math.max(0,Math.min(100,num(d.pontos)/goal*100))}%">${num(d.pontos)}</span></div></div>`).join('')}<div class="flag"></div><p class="goal">Chegada: ${goal} pontos</p></div>`:'';
+  $('l-duplas').innerHTML=R.map((d,i)=>{const n=P.filter(p=>p.dupla===d.id).length;return`<div class="row"><div class="who"><strong>${pos[i]}º ${esc(d.nome)}</strong><span>${plural(num(d.pontos),'ponto','pontos')}, ${plural(n,'patrocínio','patrocínios')}</span></div><div class="acts">${[-1,1,3,5,10].map(v=>`<button data-step="duplas" data-f="pontos" data-v="${v}" data-id="${esc(d.id)}" aria-label="${v<0?'Tirar 1 ponto de':'Somar '+v+' para'} ${esc(d.nome)}" ${v<0&&num(d.pontos)<1?'disabled':''}>${v<0?'−1':'+'+v}</button>`).join('')}</div><div class="acts">${acts('duplas',d.id,d.nome)}</div></div>`}).join('')||'<p class="empty">Nenhuma dupla ainda. Adicione as duplas para começar a corrida!</p>';
+  const T=list('ingressos'),s=f=>T.reduce((a,t)=>a+num(t[f]),0),rec=s('recebidos'),ven=s('vendidos');
+  $('tot').innerHTML=`<div><b>${rec}</b>Distribuídos</div><div><b>${ven}</b>Vendidos</div><div class="left"><b>${rec-ven}</b>Faltam vender</div>`;
+  $('l-ingressos').innerHTML=T.map(t=>{const r=num(t.recebidos),v=num(t.vendidos);return`<div class="row"><div class="who"><strong>${esc(t.nome)}</strong><span>Recebeu ${r}, vendeu ${v}</span></div><span class="miss">${r-v>0?'Faltam '+(r-v):r?'Vendeu tudo':'Sem ingressos'}</span><div class="acts"><button data-step="ingressos" data-f="vendidos" data-v="-1" data-id="${esc(t.id)}" aria-label="Tirar uma venda de ${esc(t.nome)}" ${v<1?'disabled':''}>−1</button><button data-step="ingressos" data-f="vendidos" data-v="1" data-id="${esc(t.id)}" aria-label="Somar uma venda para ${esc(t.nome)}" ${v>=r?'disabled':''}>+1 vendido</button>${acts('ingressos',t.id,t.nome)}</div><div class="bar"><i style="width:${r?Math.min(100,v/r*100):0}%"></i></div></div>`}).join('')||'<p class="empty">Ninguém com ingressos ainda. Adicione quem vai vender!</p>';
+}
+// redesenha sem perder o foco do teclado
+function render(){const a=document.activeElement,key=a?.closest?.('main')&&a.tagName==='BUTTON'?{...a.dataset}:null;draw();
+  if(key&&Object.keys(key).length){const s='button'+Object.entries(key).map(([k,v])=>`[data-${k}="${CSS.escape(v)}"]`).join('');document.querySelector('main '+s)?.focus({preventScroll:true})}}
+
+function toast(m,fn){clearTimeout(timer);undo=fn||null;$('toast').firstElementChild.textContent=m;$('toast').lastElementChild.hidden=!fn;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,fn?8000:5000)}
+function status(m){$('status').textContent=m;$('status').hidden=!m}
+// uma gravação por vez em cada item, sempre com o valor mais novo
+async function push(k,id){const key=k+'/'+id;
+  if(local){try{localStorage.setItem('evento-dados',JSON.stringify(data))}catch{toast('Este navegador não deixou salvar os dados.')}return}
+  dirty[key]=true;if(busy[key])return;busy[key]=true;
+  try{while(dirty[key]){dirty[key]=false;const v=data[k][id];if(v)await db.doc(key).set({...v});else await db.doc(key).delete();if(v)server[k][id]=v;else delete server[k][id]}}
+  catch(e){dirty[key]=false;if(server[k][id])data[k][id]=server[k][id];else delete data[k][id];toast('Não foi salvo. Confira a internet e se você tem permissão para editar.')}
+  busy[key]=false;render()}
+function save(k,id,v){if(v)data[k][id]=v;else delete data[k][id];render();push(k,id)}
+
+const FORMS={patrocinios:['patrocínio',()=>[['empresa','Nome da empresa patrocinadora'],['patrocinador','Nome do patrocinador'],['cota','Cota escolhida',Object.entries(COTAS)],['valor','Valor pago (R$)','money'],['dupla','Quem conseguiu o patrocínio',[['','Sem dupla'],...list('duplas').map(d=>[d.id,d.nome])]]]],
+duplas:['dupla',()=>[['nome','Nome da dupla'],['pontos','Pontos',0]]],
+ingressos:['vendedor',()=>[['nome','Nome de quem vai vender'],['recebidos','Quantos ingressos recebeu',0],['vendidos','Quantos já vendeu',0]]]};
+function open(k,id,vals){edit={k,id};const v=vals||{...data[k][id]};if(!vals&&'valor'in v)v.valor=num(v.valor)?(v.valor/100).toFixed(2).replace('.',','):'';
+  $('dt').textContent=(id?'Editar ':'Adicionar ')+FORMS[k][0];$('err').textContent='';
+  $('fields').innerHTML=FORMS[k][1]().map(([f,l,o])=>`<label for="f-${f}">${l}${Array.isArray(o)?`<select id="f-${f}" name="${f}">${o.map(([a,b])=>`<option value="${esc(a)}" ${a===(v[f]??'')?'selected':''}>${esc(b)}</option>`).join('')}</select>`:`<input id="f-${f}" name="${f}" autocomplete="off" ${o===0?'type="number" inputmode="numeric" min="0" step="1"':o==='money'?'inputmode="decimal" placeholder="Ex.: 500,00"':'maxlength="120"'} value="${esc(v[f]??(o===0?0:''))}">`}</label>`).join('');
+  $('dlg').showModal()}
+$('form').addEventListener('submit',e=>{e.preventDefault();if(!edit)return;const{k,id}=edit,v={};
+  for(const[f,l,o]of FORMS[k][1]()){const x=$('f-'+f).value.trim();
+    if(o===0){if(!/^\d{1,7}$/.test(x)){$('err').textContent=l+': use um número inteiro, a partir de 0.';$('f-'+f).focus();return}v[f]=+x}
+    else if(o==='money'){const c=cents(x);if(c===null){$('err').textContent='Valor pago: escreva assim, 500 ou 1.500,00.';$('f-'+f).focus();return}v[f]=c}
+    else{if(!x&&!o){$('err').textContent='Preencha: '+l+'.';$('f-'+f).focus();return}v[f]=x}}
+  if(k==='ingressos'&&v.vendidos>v.recebidos){$('err').textContent='Vendeu mais do que recebeu. Confira os números.';$('f-vendidos').focus();return}
+  const nid=id||Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  save(k,nid,{...(data[k][id]||{criado:Date.now()}),...v});$('dlg').close()});
+$('cancel').onclick=()=>$('dlg').close();$('dlg').addEventListener('close',()=>edit=null);
+$('toast').lastElementChild.onclick=()=>{undo?.();undo=null;$('toast').hidden=true};
+
+function show(t){tab=t;for(const b of document.querySelectorAll('[data-tab]')){const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);$(b.dataset.tab).hidden=!on}}
+const route=()=>{const h=location.hash.slice(1);show(['patrocinios','corrida','ingressos'].includes(h)?h:tab)};addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  if(d.tab){show(d.tab);try{history.replaceState(null,'','#'+d.tab)}catch{}}
+  else if(d.add)open(d.add);
+  else if(d.edit)open(d.edit,d.id);
+  else if(d.cota){filter=filter===d.cota?'':d.cota;render()}
+  else if(d.del){const k=d.del,id=d.id,old=data[k][id];if(!old)return;save(k,id,null);toast('Excluído: '+(old.empresa||old.nome),()=>save(k,id,old))}
+  else if(d.step){const o=data[d.step][d.id];if(!o)return;let n=Math.max(0,num(o[d.f])+ +d.v);if(d.f==='vendidos')n=Math.min(n,num(o.recebidos));save(d.step,d.id,{...o,[d.f]:n})}});
+$('busca').addEventListener('input',render);
+$('copy').onclick=async()=>{const P=list('patrocinios'),R=ranking(),pos=places(R),T=list('ingressos');
+  const txt=['*Patrocínios*',...Object.entries(COTAS).flatMap(([c,n])=>{const x=P.filter(p=>p.cota===c);return[`${n}: ${x.length}`,...x.map(p=>`- ${p.empresa} (${p.patrocinador})${num(p.valor)?', '+brl(p.valor):''}${duo(p.dupla)?', por '+duo(p.dupla):''}`)]}),`Total pago: ${brl(P.reduce((a,p)=>a+num(p.valor),0))}`,'','*Corrida*',...R.map((d,i)=>`${pos[i]}º ${d.nome}: ${plural(num(d.pontos),'ponto','pontos')}`),'','*Ingressos*',...T.map(t=>`- ${t.nome}: recebeu ${num(t.recebidos)}, vendeu ${num(t.vendidos)}, faltam ${num(t.recebidos)-num(t.vendidos)}`)].join('\n');
+  try{await navigator.clipboard.writeText(txt);toast('Resumo copiado. É só colar no WhatsApp.')}catch{toast('Não deu para copiar neste navegador.')}};
+
+async function start(saved){
+  if(saved?.tab)tab=saved.tab;route();render();
+  const slow=setTimeout(()=>{if(!ready)status('Está demorando para carregar. Confira a internet e abra de novo se continuar assim.')},10000);
+  try{db=await window.claude?.use?.('db')||null}catch{db=null}
+  const go=()=>{clearTimeout(slow);ready=true;status('');render();if(saved?.form){const f=saved.form;saved=null;open(f.k,f.id,f.vals)}};
+  if(!db){local=true;try{const s=JSON.parse(localStorage.getItem('evento-dados')||'{}');for(const k of KINDS)Object.assign(data[k],s[k])}catch{}go();return}
+  const got=new Set();
+  for(const k of KINDS)db.collection(k).onSnapshot(s=>{
+    const next={};s.docs.forEach(d=>next[d.id]=d.data());server[k]={...next};
+    for(const id of new Set([...Object.keys(data[k]),...Object.keys(next)])){if(busy[k+'/'+id])continue;if(next[id])data[k][id]=next[id];else delete data[k][id]}
+    if(!s.metadata?.fromCache)got.add(k);
+    if(ready)render();else if(got.size===3)go()},()=>{clearTimeout(slow);status('Não deu para carregar os dados. Feche e abra o aplicativo de novo.')});
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({tab,form:edit&&$('dlg').open?{...edit,vals:Object.fromEntries(new FormData($('form')))}:null}));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+
+// instalar
+let ask=null;const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+$('inst').hidden=!!installed;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+addEventListener('appinstalled',()=>{$('inst').hidden=true;$('how').hidden=true;toast('Aplicativo instalado!')});
+$('inst').onclick=async()=>{if(ask){const a=ask;ask=null;a.prompt();await a.userChoice;return}
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+  $('how').textContent=ios?'No iPhone ou iPad: abra este site no Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.':'Abra o menu do navegador e escolha Instalar aplicativo ou Adicionar à tela inicial. No computador, use o Chrome ou o Edge.';$('how').hidden=false};
+// cópia de segurança
+$('bkp').onclick=()=>{const d=new Date(),day=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'hamburgada-cj49',data},null,1)],{type:'application/json'}));a.download='hamburgada-cj49-'+day+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Cópia guardada nos seus downloads.')};
+const put=d=>{for(const k of KINDS)data[k]={...d[k]};render();push('patrocinios','')};
+$('rest').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const j=JSON.parse(await f.text()),ok=v=>v&&typeof v==='object'&&!Array.isArray(v);
+    if(j.app!=='hamburgada-cj49'||!KINDS.every(k=>ok(j.data?.[k])&&Object.values(j.data[k]).every(ok)))throw 0;
+    const old=JSON.parse(JSON.stringify(data));put(j.data);toast('Cópia restaurada.',()=>put(old))}
+  catch{toast('Esse arquivo não é uma cópia do Hamburgada CJ49.')}};
+// duas janelas abertas no mesmo aparelho ficam iguais
+addEventListener('storage',e=>{if(e.key==='evento-dados'&&e.newValue)try{const d=JSON.parse(e.newValue);for(const k of KINDS)data[k]=d[k]||{};render()}catch{}});
+navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
